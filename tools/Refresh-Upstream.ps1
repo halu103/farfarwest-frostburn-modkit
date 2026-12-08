@@ -63,7 +63,8 @@ $stagedSignatures = Join-Path $stagedConfig "UE4SS_Signatures"
 $requiredSignatures = @(
     "FName_Constructor.lua",
     "GNatives.lua",
-    "ProcessLocalScriptFunction.lua"
+    "ProcessLocalScriptFunction.lua",
+    "StaticConstructObject.lua"
 )
 
 if (-not (Test-Path -LiteralPath $stagedSettings -PathType Leaf)) {

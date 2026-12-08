@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.6 - Merry Fishmas compatibility update — 2026-12-08
+
+- Support the Steam Merry Fishmas release `0.4.0.0 / CL 4785`, build `27121194`.
+- Pin the executable's exact ProductVersion `++depot+CanyonEngine_Dev-CL-4785`
+  and SHA-256 in Setup and update the displayed game build.
+- Replace UE4SS startup signatures for `FName_Constructor` and
+  `ProcessLocalScriptFunction`, and add the `StaticConstructObject` runtime
+  override for CL4785. The existing `GNatives` signature still applies.
+- Pin UE4SS build 1183 for its improved validation of Lua FName overrides at
+  startup.
+- Provide standalone Setup and Uninstall EXEs with SHA-256 checksum files.
+- Update the website compatibility label and installation guide. Live multiplayer
+  verification for CL 4785 is pending.
+
 ## 1.2.5 - 0.3.0.11 / CL 3041 compatibility update — 2026-11-17
 
 - Target Far Far West `0.3.0.11 / CL 3041` (Steam build `26708584`), using the

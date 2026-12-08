@@ -34,12 +34,17 @@ if ($SignatureDirectory) {
         [pscustomobject]@{ path = $staticPath; kind = "static-sentinel" }
     )) {
         if (-not (Test-Path -LiteralPath $source.path -PathType Container)) {
+            if ($source.kind -eq "static-sentinel") { continue }
             throw "Signature directory not found: $($source.path)"
         }
         $signatureSources += Get-ChildItem -LiteralPath $source.path -File -Filter "*.lua" | ForEach-Object {
             [pscustomobject]@{ file = $_; kind = $source.kind }
         }
     }
+}
+
+if ($signatureSources.Count -eq 0) {
+    throw "No compatibility signatures found."
 }
 
 $exe = Get-GameExecutable -GameRoot $GameRoot -Lock $lock

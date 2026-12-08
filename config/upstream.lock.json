@@ -3,11 +3,11 @@
   "projectVersion": "1.0.0",
   "target": {
     "game": "Far Far West",
-    "gameVersion": "0.3.0.11",
-    "productVersion": "++depot+ReleaseEngine_Dev-CL-3041",
-    "artifactVersion": "CL3041",
+    "gameVersion": "0.4.0.0",
+    "productVersion": "++depot+CanyonEngine_Dev-CL-4785",
+    "artifactVersion": "CL4785",
     "executableRelativePath": "FarFarWest/Binaries/Win64/FarFarWest-Win64-Shipping.exe",
-    "executableSha256": "02B2E84C522882D480CD6F30333AC1975D2E08BB60298B15CE294964B250FB95",
+    "executableSha256": "584AC7BCE2452A588F971FF0E182CCC540A10AE4029F6E941255814B14C50FD0",
     "unrealEngineMajor": 5,
     "unrealEngineMinor": 8
   },
@@ -17,14 +17,12 @@
       "experimental-latest",
       "experimental"
     ],
-    "commit": "5b2663e955a2dfa15d7d960415dc737608dc676d",
-    "asset": "UE4SS_v3.0.1-1109-g5b2663e9.zip",
-    "assetSha256": "A1B37C9F10A0563FAB00DAD5DAF902871FE1980A0C27C21AD7776DDB220C5E9C",
+    "commit": "cdbc0b66cb2bb5b4a3d2f69b6e61a8460961e54c",
+    "asset": "UE4SS_v3.0.1-1183-gcdbc0b66.zip",
+    "assetSha256": "E4A47E23E2EEB8379C4FC388D1B1686F01C6C5930D84A2EE4A6A9574B274E681",
     "customConfigsAsset": "zCustomGameConfigs.zip",
     "customConfigsSha256": "46A3E9FFCBEF0844C4A55587BDF20B5B14FB6D1BF391CF197BFCE1DB80371629",
     "farFarWestFixCommit": "5b2663e955a2dfa15d7d960415dc737608dc676d",
-    "runtimeExcludedSignatures": [
-      "FName_Constructor.lua"
-    ]
+    "runtimeExcludedSignatures": []
   }
 }

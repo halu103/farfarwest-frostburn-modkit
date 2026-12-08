@@ -52,7 +52,10 @@ $resolvedGameRoot = Resolve-FarFarWestGameRoot -GameRoot $GameRoot -Lock $lock
 
 $signatureFiles = @(
     Get-ChildItem -LiteralPath (Join-Path $projectRoot "config\ue4ss\UE4SS_Signatures") -File -Filter "*.lua"
-    Get-ChildItem -LiteralPath (Join-Path $projectRoot "config\static-signatures") -File -Filter "*.lua"
+    $staticSignaturePath = Join-Path $projectRoot "config\static-signatures"
+    if (Test-Path -LiteralPath $staticSignaturePath -PathType Container) {
+        Get-ChildItem -LiteralPath $staticSignaturePath -File -Filter "*.lua"
+    }
 ) | Sort-Object -Property Name
 $aobNames = [Collections.Generic.List[string]]::new()
 $aobPatterns = [Collections.Generic.List[string]]::new()

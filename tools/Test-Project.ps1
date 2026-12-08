@@ -40,9 +40,10 @@ $requiredFiles = @(
     "CHANGELOG.md",
     "config\upstream.lock.json",
     "config\ue4ss\UE4SS-settings.ini",
-    "config\static-signatures\FName_Constructor.lua",
+    "config\ue4ss\UE4SS_Signatures\FName_Constructor.lua",
     "config\ue4ss\UE4SS_Signatures\GNatives.lua",
     "config\ue4ss\UE4SS_Signatures\ProcessLocalScriptFunction.lua",
+    "config\ue4ss\UE4SS_Signatures\StaticConstructObject.lua",
     "src\mod.json",
     "src\Mods\FFWFrostburn8\enabled.txt",
     "src\Mods\FFWFrostburn8\Scripts\main.lua",
@@ -134,9 +135,6 @@ foreach ($value in @(
 )) {
     Assert-ProjectCheck -Condition ($value -match "^[0-9A-F]{64}$") -Message "A locked SHA-256 value is invalid: $value"
 }
-Assert-ProjectCheck -Condition (@($lock.ue4ss.runtimeExcludedSignatures) -contains "FName_Constructor.lua") `
-    -Message "The known-bad UE 5.8 FName runtime override must remain excluded."
-
 $settingsPath = Join-Path $projectRoot "config\ue4ss\UE4SS-settings.ini"
 if (Test-Path -LiteralPath $settingsPath) {
     $settings = Get-Content -LiteralPath $settingsPath -Raw
@@ -151,10 +149,12 @@ if (Test-Path -LiteralPath $settingsPath) {
 $signatureDirectory = Join-Path $projectRoot "config\ue4ss\UE4SS_Signatures"
 if (Test-Path -LiteralPath $signatureDirectory -PathType Container) {
     $actualSignatures = @(Get-ChildItem -LiteralPath $signatureDirectory -File -Filter "*.lua" | Sort-Object Name | Select-Object -ExpandProperty Name)
-    $expectedSignatures = @("GNatives.lua", "ProcessLocalScriptFunction.lua") | Sort-Object
+    $expectedSignatures = @("FName_Constructor.lua", "GNatives.lua", "ProcessLocalScriptFunction.lua", "StaticConstructObject.lua") | Sort-Object
     Assert-ProjectCheck -Condition (($actualSignatures -join "|") -eq ($expectedSignatures -join "|")) `
         -Message "The tracked signature set is incomplete or contains unexpected files."
     foreach ($signature in $actualSignatures) {
+        Assert-ProjectCheck -Condition ($signature -notin @($lock.ue4ss.runtimeExcludedSignatures)) `
+            -Message "A runtime signature is also excluded by the lock: $signature"
         try {
             Read-LuaAobPattern -Path (Join-Path $signatureDirectory $signature) | Out-Null
             $checks++
@@ -167,9 +167,9 @@ if (Test-Path -LiteralPath $signatureDirectory -PathType Container) {
 $staticSignatureDirectory = Join-Path $projectRoot "config\static-signatures"
 if (Test-Path -LiteralPath $staticSignatureDirectory -PathType Container) {
     $staticSignatures = @(Get-ChildItem -LiteralPath $staticSignatureDirectory -File -Filter "*.lua")
-    Assert-ProjectCheck -Condition ($staticSignatures.Count -eq 1 -and $staticSignatures[0].Name -eq "FName_Constructor.lua") `
-        -Message "The static-only FName compatibility sentinel is missing or ambiguous."
     foreach ($signature in $staticSignatures) {
+        Assert-ProjectCheck -Condition (-not (Test-Path -LiteralPath (Join-Path $signatureDirectory $signature.Name))) `
+            -Message "Static and runtime signatures share a filename: $($signature.Name)"
         try {
             Read-LuaAobPattern -Path $signature.FullName | Out-Null
             $checks++

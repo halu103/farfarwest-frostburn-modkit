@@ -8,8 +8,15 @@ The build tooling downloads pinned release assets from
 West compatibility configuration also originates from that project. RE-UE4SS
 is used under its MIT license.
 
-Baseline compatibility commit:
+Original Far Far West configuration commit:
 `5b2663e955a2dfa15d7d960415dc737608dc676d`.
+
+Bundled UE4SS runtime commit:
+`cdbc0b66cb2bb5b4a3d2f69b6e61a8460961e54c`.
+
+The CL4785 signature updates were checked against the local Steam executable
+using the function locations reported by xyvorin in the
+[Merry Fishmas UE4SS compatibility note](https://www.nexusmods.com/farfarwest/mods/2?source_placement=requirements&tab=posts).
 
 ## Far Far West
 
