@@ -4,8 +4,8 @@
 -- or code from another multiplayer mod.
 
 local MOD_ID = "FFWFrostburn8"
-local MOD_VERSION = "1.2.6"
-local TARGET_BUILD_LABEL = "CL4785"
+local MOD_VERSION = "1.2.7"
+local TARGET_BUILD_LABEL = "CL4994"
 local TARGET_MAX_PLAYERS = 8
 local VANILLA_MAX_PLAYERS = 4
 local TARGET_SESSION_ROWS = TARGET_MAX_PLAYERS

@@ -20,9 +20,9 @@ Do not direct players to GitHub's automatically generated source archive. See
 4. Click **Install / Cài** and confirm.
 5. Start the game normally, create a room, and tick **Allow mods**.
 
-Release v1.2.6 targets Merry Fishmas `0.4.0.0 / CL 4785` (Steam build
-`27121194`), with exact internal ProductVersion `++depot+CanyonEngine_Dev-CL-4785`.
-Use the CL4785/v1.2.6 EXEs for this build. Host-only vanilla-client compatibility
+Release v1.2.7 targets Merry Fishmas `0.4.0.1 / CL 4994` (Steam build
+`27296792`), with exact internal ProductVersion `++depot+ReleaseEngine_Dev-CL-4994`.
+Use the CL4994/v1.2.7 EXEs for this build. Host-only vanilla-client compatibility
 requires live verification. Install it on the host only. Test guests should use
 the same game version with no UE4SS/mod installation.
 It captures the room's **Allow mods** choice during room creation so a temporary

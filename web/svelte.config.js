@@ -10,7 +10,7 @@ const config = {
 		experimental: { async: true }
 	},
 	kit: {
-		adapter: adapter(),
+		adapter: adapter({ runtime: 'nodejs24.x' }),
 		alias: {
 			'#lib': 'src/lib'
 		}

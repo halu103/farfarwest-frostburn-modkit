@@ -1,4 +1,4 @@
--- CL4785 ProcessLocalScriptFunction entry, at RVA 0x1203F54.
+-- CL4994 ProcessLocalScriptFunction entry, at RVA 0x1203FE4.
 -- Match the function prologue directly instead of the old ProcessInternal path.
 
 function Register()

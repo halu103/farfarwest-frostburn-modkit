@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.7 - Merry Fishmas 0.4.0.1 compatibility — 2026-12-13
+
+- Target Steam patch `0.4.0.1 / CL 4994`, build `27296792`, with the exact
+  executable ProductVersion and SHA-256 in Setup.
+- Recheck all four UE4SS signatures and the Session, missile and Joker backup
+  contracts on the updated game. Keep UE4SS build 1183.
+- Refresh the startup build label, website compatibility text and standalone
+  Setup/Uninstall EXEs with their checksum files.
+- Offline logic and sandbox checks are recorded in `docs/TEST_REPORT_1.2.7.md`.
+  Live multiplayer verification on CL4994 is pending.
+
 ## 1.2.6 - Merry Fishmas compatibility update — 2026-12-08
 
 - Support the Steam Merry Fishmas release `0.4.0.0 / CL 4785`, build `27121194`.

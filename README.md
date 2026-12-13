@@ -1,8 +1,8 @@
-# Far Far West Frostburn 8 Players — v1.2.6
+# Far Far West Frostburn 8 Players — v1.2.7
 
 An independent, source-owned UE4SS mod and maintenance kit for raising Far Far
 West's multiplayer capacity to eight players after the Frostburn/Unreal Engine
-5.8 update. Release v1.2.6 targets **Merry Fishmas 0.4.0.0 / CL 4785** and
+5.8 update. Release v1.2.7 targets **Merry Fishmas 0.4.0.1 / CL 4994** and
 updates the installer's compatibility check for the Steam patch. Live
 multiplayer testing for this build is pending.
 
@@ -17,7 +17,8 @@ contain cooked game assets.
 [Download Setup / Uninstall for Windows x64](https://github.com/halu103/farfarwest-frostburn-modkit/releases)
 
 **Check the downloaded filename and supported game version.** Use the
-`CL4785` / `v1.2.6` Setup for game patch `0.4.0.0`. The v1.2.5 installer
+`CL4994` / `v1.2.7` Setup for game patch `0.4.0.1`. The v1.2.6 installer
+targets `0.4.0.0 / CL 4785`. The v1.2.5 installer
 targets `0.3.0.11 / CL 3041`, v1.2.4 targets CL 2979, v1.2.3 targets
 `0.3.0.7 - CL 2852`, and v1.2.2 targets `0.2.0.20 - CL 915`.
 Installers intentionally refuse mismatched game builds.
@@ -51,32 +52,30 @@ required for installation; use the release's standalone Setup/Uninstall files.
 
 Current baseline:
 
-- Far Far West `0.4.0.0 / CL 4785` (Steam build `27121194`).
-  [Merry Fishmas patch notes](https://store.steampowered.com/news/app/3124540/view/670635640232083555)
-- Exact executable ProductVersion `++depot+CanyonEngine_Dev-CL-4785`
+- Far Far West `0.4.0.1 / CL 4994` (Steam build `27296792`).
+  [Merry Fishmas patch notes](https://store.steampowered.com/news/app/3124540/view/686398872497423025)
+- Exact executable ProductVersion `++depot+ReleaseEngine_Dev-CL-4994`
 - Unreal Engine override: `5.8`
 - UE4SS: `v3.0.1-1183-gcdbc0b66`
-- Owned mod: release `v1.2.6` (MIT, stable packaging channel;
+- Owned mod: release `v1.2.7` (MIT, stable packaging channel;
   host-only deployment remains experimental)
 - Target capacity: `8` (old runtime logic retained; EOS multiplayer unverified)
 - Session UI target: `1 host + 7 invite slots` (old runtime logic retained)
 - Package mode: source-owned Lua only
 - Vanilla-client compatibility: unverified until a real 5–8 player test passes
 
-### What changed in v1.2.6
+### What changed in v1.2.7
 
-- Update the installer and uninstaller to the installed CL 4785 executable's
+- Update the installer and uninstaller to the installed CL 4994 executable's
   exact ProductVersion and SHA-256.
-- Update UE4SS startup signatures for `FName_Constructor` and
-  `ProcessLocalScriptFunction`, and add a `StaticConstructObject` override for
-  the new executable.
-- Use a readable `CL4785` label in download filenames and installer UI while
+- Verify all four existing UE4SS startup signatures on the new executable.
+- Use a readable `CL4994` label in download filenames and installer UI while
   preserving the complete internal version string for validation.
 - Retain the missile/Joker adapters and existing eight-player Session UI.
 - Refresh startup markers, validation guidance and the website's build label.
 
 Live testing of eight-player EOS sessions, missile completion and Joker
-restoration is pending. [v1.2.6 verification report](docs/TEST_REPORT_1.2.6.md)
+restoration is pending. [v1.2.7 verification report](docs/TEST_REPORT_1.2.7.md)
 
 ### Known multiplayer limitations
 

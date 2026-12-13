@@ -1,7 +1,7 @@
-# Publishing the v1.2.6 player build
+# Publishing the v1.2.7 player build
 
-Release v1.2.6 uses the `stable` packaging channel and targets Far Far West
-Merry Fishmas `0.4.0.0 / CL 4785` (Steam build `27121194`). State in the release
+Release v1.2.7 uses the `stable` packaging channel and targets Far Far West
+Merry Fishmas `0.4.0.1 / CL 4994` (Steam build `27296792`). State in the release
 notes that live testing of eight-player EOS sessions and host-only vanilla
 guests is pending.
 
@@ -39,14 +39,14 @@ for 5.1, or `pwsh.exe -NoProfile -ExecutionPolicy Bypass` for 7+. This does not
 change the machine-wide policy. See [PowerShell compatibility](POWERSHELL.md).
 
 From the project root, use a **new explicit output directory** so legacy and
-official builds are not mixed. The name below is for the CL4785 build;
+official builds are not mixed. The name below is for the CL4994 build;
 choose a fresh suffix if preserving an earlier build at the same path.
 
 ```powershell
-$releaseRoot = Join-Path (Get-Location).Path 'dist\release-v1.2.6'
+$releaseRoot = Join-Path (Get-Location).Path 'dist\release-v1.2.7'
 $gameRoot = 'D:\SteamLibrary\steamapps\common\FarFarWest'
-$setupPath = Join-Path $releaseRoot 'FarFarWest-Frostburn-CL4785-FFWFrostburn8-v1.2.6-Setup.exe'
-$uninstallPath = Join-Path $releaseRoot 'FarFarWest-Frostburn-CL4785-FFWFrostburn8-v1.2.6-Uninstall.exe'
+$setupPath = Join-Path $releaseRoot 'FarFarWest-Frostburn-CL4994-FFWFrostburn8-v1.2.7-Setup.exe'
+$uninstallPath = Join-Path $releaseRoot 'FarFarWest-Frostburn-CL4994-FFWFrostburn8-v1.2.7-Uninstall.exe'
 
 & .\tools\Test-Project.ps1
 & .\tools\Test-GameplayFixes.ps1
@@ -61,14 +61,14 @@ The gameplay policy/adapter tests require Node.js/npm and pinned Fengari CLI
 they share an installer mutex. These tests operate on isolated fixtures; they
 do not install into or launch the real game.
 
-The four upload files are in `dist\release-v1.2.6\`, just like the earlier
+The four upload files are in `dist\release-v1.2.7\`, just like the earlier
 standalone EXE releases:
 
 ```text
-FarFarWest-Frostburn-CL4785-FFWFrostburn8-v1.2.6-Setup.exe
-FarFarWest-Frostburn-CL4785-FFWFrostburn8-v1.2.6-Setup.exe.sha256.txt
-FarFarWest-Frostburn-CL4785-FFWFrostburn8-v1.2.6-Uninstall.exe
-FarFarWest-Frostburn-CL4785-FFWFrostburn8-v1.2.6-Uninstall.exe.sha256.txt
+FarFarWest-Frostburn-CL4994-FFWFrostburn8-v1.2.7-Setup.exe
+FarFarWest-Frostburn-CL4994-FFWFrostburn8-v1.2.7-Setup.exe.sha256.txt
+FarFarWest-Frostburn-CL4994-FFWFrostburn8-v1.2.7-Uninstall.exe
+FarFarWest-Frostburn-CL4994-FFWFrostburn8-v1.2.7-Uninstall.exe.sha256.txt
 ```
 
 The Setup EXE already embeds the complete mod payload. Do not run
@@ -76,7 +76,7 @@ The Setup EXE already embeds the complete mod payload. Do not run
 not a prerequisite or another mod dependency. Both EXE builders run read-only
 verification; the sandbox tests check install/uninstall and rollback. They do
 not install into or launch the real game. Update
-[the v1.2.6 test report](TEST_REPORT_1.2.6.md) with the exact new artifact hashes;
+[the v1.2.7 test report](TEST_REPORT_1.2.7.md) with the exact new artifact hashes;
 do not reuse hashes from a preview or legacy build.
 
 ## 2. Create the GitHub Release
@@ -84,11 +84,11 @@ do not reuse hashes from a preview or legacy build.
 On [the project repository](https://github.com/halu103/farfarwest-frostburn-modkit):
 
 1. Review and commit the source used for the build, then draft a new release.
-2. Use a new tag such as `v1.2.6` if that tag does not already exist. Otherwise
+2. Use a new tag such as `v1.2.7` if that tag does not already exist. Otherwise
    choose a fresh tag only after reviewing existing releases. Never move or replace
    a previously published legacy tag without an explicit migration.
-3. Use a title such as `FFWFrostburn8 v1.2.6 — Merry Fishmas 0.4.0.0 / CL 4785`.
-4. Upload the four files from `dist/release-v1.2.6`, not the old `LEGACY-TEST`
+3. Use a title such as `FFWFrostburn8 v1.2.7 — Merry Fishmas 0.4.0.1 / CL 4994`.
+4. Upload the four files from `dist/release-v1.2.7`, not the old `LEGACY-TEST`
    ZIP, raw source package, or build-intermediate directories.
 5. Include the supported game build, new SHA-256 values, changes and known
    runtime limits. Say the EXEs are unsigned; no antivirus or Nexus approval

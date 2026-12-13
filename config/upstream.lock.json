@@ -3,11 +3,11 @@
   "projectVersion": "1.0.0",
   "target": {
     "game": "Far Far West",
-    "gameVersion": "0.4.0.0",
-    "productVersion": "++depot+CanyonEngine_Dev-CL-4785",
-    "artifactVersion": "CL4785",
+    "gameVersion": "0.4.0.1",
+    "productVersion": "++depot+ReleaseEngine_Dev-CL-4994",
+    "artifactVersion": "CL4994",
     "executableRelativePath": "FarFarWest/Binaries/Win64/FarFarWest-Win64-Shipping.exe",
-    "executableSha256": "584AC7BCE2452A588F971FF0E182CCC540A10AE4029F6E941255814B14C50FD0",
+    "executableSha256": "F53821AE464D4482C6304BDD3B247086727E9C9444BEBE324E9CE1917BBAC479",
     "unrealEngineMajor": 5,
     "unrealEngineMinor": 8
   },

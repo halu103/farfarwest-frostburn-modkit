@@ -1,6 +1,6 @@
 # Updating after a Far Far West patch
 
-The v1.2.6 build targets Merry Fishmas `0.4.0.0 / CL 4785`. Live multiplayer
+The v1.2.7 build targets Merry Fishmas `0.4.0.1 / CL 4994`. Live multiplayer
 validation is pending. Review the existing Session UI, missile and Joker
 contracts before changing the pinned game build.
 [Gameplay contracts and checks](GAMEPLAY_FIXES.md)
@@ -44,7 +44,7 @@ A changed executable hash is normal after a patch. Every signature must still
 have exactly one match. Zero means the implementation changed; more than one
 means the pattern is ambiguous. Do not package or install either case.
 
-Runtime overrides live in `config/ue4ss/UE4SS_Signatures/`. CL4785 uses four,
+Runtime overrides live in `config/ue4ss/UE4SS_Signatures/`. CL4994 uses four,
 including the corrected `FName_Constructor` runtime override. A signature
 under `config/static-signatures/` is used only for executable checks. Treat
 the two directories separately when reviewing or refreshing a configuration.
@@ -55,7 +55,7 @@ Keep the previous UE4SS version when it supports the game, and review its
 runtime signature overrides after each patch. Pin the installed executable's exact
 `productVersion` and `executableSha256` in `config/upstream.lock.json`, separately
 from the public Steam patch (`gameVersion`) and DLL/EXE naming label
-(`artifactVersion`, e.g. `CL4785`). Mirror only those two display fields in
+(`artifactVersion`, e.g. `CL4994`). Mirror only those two display fields in
 `web/src/lib/game-build.json`; `pnpm test` in `web/` verifies that they match.
 Match `TARGET_BUILD_LABEL` in `src/Mods/FFWFrostburn8/Scripts/main.lua` to
 `artifactVersion` as well; `Test-Project.ps1` checks this runtime-log label.

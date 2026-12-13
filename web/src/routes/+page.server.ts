@@ -34,7 +34,6 @@ export const load: PageServerLoad = async ({ fetch, setHeaders }) => {
 		}
 
 		const releases = normalizeGithubReleases(await response.json());
-
 		if (releases.length === 0) {
 			throw new Error('No downloadable releases found');
 		}
