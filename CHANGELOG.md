@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.8 - Merry Fishmas 0.4.0.2 compatibility — 2026-12-23
+
+- Target Steam hotfix `0.4.0.2 / CL 5353`, build `27610343`, with the updated
+  ProductVersion and executable SHA-256 in Setup.
+- Update the version labels and standalone Setup/Uninstall EXEs with checksums.
+- All four existing UE4SS signatures match the updated executable. Verification
+  results are recorded in `docs/TEST_REPORT_1.2.8.md`.
+
 ## 1.2.7 - Merry Fishmas 0.4.0.1 compatibility — 2026-12-13
 
 - Target Steam patch `0.4.0.1 / CL 4994`, build `27296792`, with the exact
